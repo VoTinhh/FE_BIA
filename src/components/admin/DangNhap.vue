@@ -9,11 +9,7 @@
                     <div class="border p-4 rounded">
                         <div class="text-center">
                             <h3 class="">Đăng Nhập</h3>
-                            <p>Bạn chưa có tài khoản?
-                                <router-link to="/admin/dang-ky">
-                                    <a href="/admin/dang-ky">Đăng Ký</a>
-                                </router-link>
-                            </p>
+                           
                         </div>
                         <div class="login-separater text-center mb-4">
                             <hr>
@@ -67,8 +63,10 @@ export default {
                         var thong_bao = '<b>Thông báo</b><span style="margin-top: 5px">' + res.data.message + '<span>';
                         this.$toast.success(thong_bao);
                         this.admin = {}; 
-                        localStorage.setItem('token_admin', res.data.token);
+                        localStorage.setItem('token', res.data.token);
                         localStorage.setItem('ten_admin', res.data.user.name); 
+                        this.$router.push('/admin/ban-bida');
+
                     } else {
                         var thong_bao = '<b>Thông báo</b><span style="margin-top: 5px">' + res.data.message + '<span>';
                         this.$toast.error(thong_bao);

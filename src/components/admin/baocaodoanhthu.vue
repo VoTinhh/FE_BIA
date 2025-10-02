@@ -40,45 +40,45 @@
 
 <script>
 export default {
-data() {
-  return {
-    duLieuDoanhThu: [
-      { ngay: '2024-09-01', giaoDich: 15, doanhThu: 500000 },
-      { ngay: '2024-09-02', giaoDich: 30, doanhThu: 700000 },
-      { ngay: '2024-09-03', giaoDich: 25, doanhThu: 850000 },
-      { ngay: '2024-09-04', giaoDich: 50, doanhThu: 400000 },
-      { ngay: '2024-09-05', giaoDich: 40, doanhThu: 1000000 },
-    ],
-    boLoc: {
-      tuNgay: '',
-      denNgay: '',
+  data() {
+    return {
+      duLieuDoanhThu: [
+        { ngay: '2024-09-01', giaoDich: 15, doanhThu: 500000 },
+        { ngay: '2024-09-02', giaoDich: 30, doanhThu: 700000 },
+        { ngay: '2024-09-03', giaoDich: 25, doanhThu: 850000 },
+        { ngay: '2024-09-04', giaoDich: 50, doanhThu: 400000 },
+        { ngay: '2024-09-05', giaoDich: 40, doanhThu: 1000000 },
+      ],
+      boLoc: {
+        tuNgay: '',
+        denNgay: '',
+      },
+      doanhThuDaLoc: [],
+    };
+  },
+  computed: {
+    tongDoanhThu() {
+      return this.doanhThuDaLoc.reduce((tong, banGhi) => {
+        return tong + banGhi.doanhThu;
+      }, 0);
     },
-    doanhThuDaLoc: [],
-  };
-},
-computed: {
-  tongDoanhThu() {
-    return this.doanhThuDaLoc.reduce((tong, banGhi) => {
-      return tong + banGhi.doanhThu;
-    }, 0);
   },
-},
-methods: {
-  locDoanhThu() {
-    if (!this.boLoc.tuNgay || !this.boLoc.denNgay) {
-      alert('Vui lòng chọn cả hai ngày để lọc.');
-      return;
-    }
-    
-    const tuNgay = new Date(this.boLoc.tuNgay);
-    const denNgay = new Date(this.boLoc.denNgay);
+  methods: {
+    locDoanhThu() {
+      if (!this.boLoc.tuNgay || !this.boLoc.denNgay) {
+        alert('Vui lòng chọn cả hai ngày để lọc.');
+        return;
+      }
 
-    this.doanhThuDaLoc = this.duLieuDoanhThu.filter((banGhi) => {
-      const ngayBanGhi = new Date(banGhi.ngay);
-      return ngayBanGhi >= tuNgay && ngayBanGhi <= denNgay;
-    });
+      const tuNgay = new Date(this.boLoc.tuNgay);
+      const denNgay = new Date(this.boLoc.denNgay);
+
+      this.doanhThuDaLoc = this.duLieuDoanhThu.filter((banGhi) => {
+        const ngayBanGhi = new Date(banGhi.ngay);
+        return ngayBanGhi >= tuNgay && ngayBanGhi <= denNgay;
+      });
+    },
   },
-},
 };
 </script>
 
@@ -101,8 +101,8 @@ methods: {
 
 .form-control.input-sm {
   padding: 5px;
-  width: 150px; 
-  font-size: 0.875rem; 
+  width: 150px;
+  font-size: 0.875rem;
 }
 
 .btn-primary {
@@ -127,7 +127,8 @@ methods: {
   border-collapse: collapse;
 }
 
-.table th, .table td {
+.table th,
+.table td {
   padding: 10px;
   text-align: left;
   border-bottom: 1px solid #ddd;

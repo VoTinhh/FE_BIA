@@ -1,60 +1,48 @@
 <template>
   <div class="container text-center">
-    <h1>Đặt Bàn Trực Tuyến</h1>
+    <h1 class="text-primary mb-4">Đặt Bàn Trực Tuyến</h1>
 
-    <div class="d-flex justify-content-center align-items-center flex-wrap">
+    <div class="d-flex justify-content-center align-items-center flex-wrap mb-4">
       <div class="form-group mx-2">
         <label for="ngay"><b>Ngày:</b></label>
-        <input type="date" v-model="ngayDatBan" class="form-control d-inline-block w-auto" />
+        <input type="date" v-model="ngayDatBan" class="form-control w-auto" />
       </div>
 
       <div class="form-group mx-2">
-        <label for="thoigian">Thời gian:</label>
-        <select v-model="gioDatBan" class="form-control d-inline-block w-auto">
+        <label for="thoigian"><b>Thời gian:</b></label>
+        <select v-model="gioDatBan" class="form-control w-auto">
           <option value="07:00">07:00 - 09:00</option>
           <option value="09:00">09:00 - 11:00</option>
           <option value="11:00">11:00 - 13:00</option>
           <option value="13:00">13:00 - 15:00</option>
         </select>
       </div>
-
-      <div class="form-group mx-2">
-        <label for="loaiBida">Loại bida:</label>
-        <select v-model="loaiBida" class="form-control d-inline-block w-auto">
-          <option value="bidaLo">Bida lỗ</option>
-          <option value="bidaPang">Bida phăng</option>
-          <option value="snooker">Snooker</option>
-        </select>
-      </div>
     </div>
 
     <div class="chon-ban mt-4">
-      <h3>Chọn bàn:</h3>
-      <div class="row ">
+      <h3 class="text-success">Chọn bàn:</h3>
+      <div class="row">
         <div v-for="ban in cacBan" :key="ban.id" 
-        
              class="col-2 p-3 border text-center cursor-pointer" 
              :class="{ 'bg-success text-white': banDaChon === ban.id }" 
              v-on:click="chonBan(ban.id)">
-          <img :src="ban.hinhanh" alt="Hình ảnh bàn" class="img-fluid  " style="height: 80px;">
+          <img :src="ban.hinhanh" alt="Hình ảnh bàn" class="img-fluid mb-2" style="height: 80px; border-radius: 10px;">
           <br>
-          Bàn
-           {{ ban.id }}
-
+          Bàn {{ ban.id }}
         </div>
       </div>
     </div>
 
     <div v-if="banDaChon" class="mt-4">
-      <p>Bạn đã chọn bàn: {{ banDaChon }}</p>
-      <p>Ngày: {{ ngayDatBan }}</p>
-      <p>Thời gian: {{ gioDatBan }}</p>
-      <p>Loại bida: {{ loaiBida }}</p>
-      <button v-on:click="xacNhanDatBan" class="btn btn-primary">Xác nhận đặt bàn</button>
+      <p class="font-weight-bold">Bạn đã chọn bàn: <span class="text-primary">{{ banDaChon }}</span></p>
+      <p>Ngày: <span class="text-secondary">{{ ngayDatBan }}</span></p>
+      <p>Thời gian: <span class="text-secondary">{{ gioDatBan }}</span></p>
+      <p>Loại bida: <span class="text-secondary">{{ loaiBida }}</span></p>
+      <button v-on:click="xacNhanDatBan" class="btn btn-primary mt-2">Xác nhận đặt bàn</button>
     </div>
 
     <div v-if="thongBaoXacNhan" class="alert alert-success mt-4">
-      <h2>{{ thongBaoXacNhan }}</h2>
+      <h2 class="font-weight-bold">{{ thongBaoXacNhan }}</h2>
     </div>
   </div>
 </template>
@@ -83,8 +71,34 @@ export default {
       this.banDaChon = id;
     },
     xacNhanDatBan() {
-      this.thongBaoXacNhan = `Bạn đã đặt bàn s ${this.banDaChon} cho ngày ${this.ngayDatBan} vào lúc ${this.gioDatBan} với loại bida ${this.loaiBida}.`;
+      this.thongBaoXacNhan = `Bạn đã đặt bàn số ${this.banDaChon} cho ngày ${this.ngayDatBan} vào lúc ${this.gioDatBan} với loại bida ${this.loaiBida}.`;
     }
   }
 }
 </script>
+
+<style scoped>
+.container {
+  background-color: #f9f9f9; /* Nền sáng cho container */
+  border-radius: 15px; /* Bo góc cho container */
+  padding: 20px; /* Thêm padding */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Hiệu ứng đổ bóng */
+}
+
+.form-group {
+  transition: transform 0.3s;
+}
+
+.form-group:hover {
+  transform: scale(1.05); /* Hiệu ứng phóng to khi hover */
+}
+
+.chon-ban .cursor-pointer:hover {
+  transform: scale(1.05); /* Hiệu ứng phóng to cho bàn khi hover */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Hiệu ứng đổ bóng khi hover */
+}
+
+.alert {
+  transition: opacity 0.5s ease;
+}
+</style>

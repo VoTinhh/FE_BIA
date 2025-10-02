@@ -1,7 +1,7 @@
 <template>
   <div class="lich-su-dat-ban container mt-5">
-    <h1 class="text-center mb-4">Lịch Sử Đặt Bàn</h1>
-    <table class="table table-bordered">
+    <h1 class="text-center mb-4 text-primary">Lịch Sử Đặt Bàn</h1>
+    <table class="table table-hover table-bordered">
       <thead class="thead-dark">
         <tr>
           <th scope="col">Thời Gian</th>
@@ -19,7 +19,7 @@
     </table>
 
     <div class="thoi-gian-con-lai text-center">
-      <h2>Thời Gian Còn Lại: <span class="text-danger">{{ thoiGianConLai }}</span></h2>
+      <h2 class="text-danger">Thời Gian Còn Lại: <span class="text-warning font-weight-bold">{{ thoiGianConLai }}</span></h2>
     </div>
   </div>
 </template>
@@ -67,8 +67,38 @@ export default {
 </script>
 
 <style scoped>
+.lich-su-dat-ban h1 {
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.table {
+  background-color: #ffffff; 
+  border-radius: 10px; 
+  overflow: hidden;
+}
+
+.table th {
+  background-color: #343a40;
+  color: white;
+}
+
+.table td {
+  vertical-align: middle; 
+}
+
+.table tbody tr:hover {
+  background-color: #f1f1f1; 
+  transition: background-color 0.3s; 
+}
+
 .thoi-gian-con-lai h2 {
   font-weight: bold;
   margin-top: 20px;
+  transition: color 0.5s ease;
+}
+
+.thoi-gian-con-lai h2:hover {
+  color: #ffcc00; 
 }
 </style>
